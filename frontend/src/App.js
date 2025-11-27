@@ -88,7 +88,7 @@ const Dashboard = () => {
     <div className="space-y-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-4xl font-bold text-gray-900">ED&M Dashboard</h1>
+          <h1 className="text-4xl font-bold text-gray-900">ED&M</h1>
           <p className="text-gray-600 mt-2">Sistema de Gestión Integral de Taller</p>
         </div>
         <div className="text-right">

@@ -1,26 +1,25 @@
 import React, { useEffect, useState } from "react";
-import api from "./lib/api"; // Asegúrate que la ruta coincida
+import api from "./api"; // 🔹 corregido (ya no "./lib/api")
 
-export default function TestAPI() {
+function TestAPI() {
   const [clientes, setClientes] = useState([]);
-  const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Hacemos un GET a /api/clientes
     api.get("/api/clientes")
       .then(res => setClientes(res.data))
-      .catch(err => setError(err.message));
+      .catch(err => console.error("❌ Error:", err));
   }, []);
 
   return (
-    <div style={{ padding: "2rem" }}>
-      <h2>Test de conexión al Backend</h2>
-      {error && <p style={{ color: "red" }}>Error: {error}</p>}
+    <div className="p-4">
+      <h1 className="text-xl font-bold">Clientes</h1>
       <ul>
-        {clientes.length > 0
-          ? clientes.map(cliente => <li key={cliente.id}>{cliente.nombre}</li>)
-          : <li>No hay clientes aún</li>}
+        {clientes.map(c => (
+          <li key={c.id}>{c.nombre} - {c.vehiculo}</li>
+        ))}
       </ul>
     </div>
   );
 }
+
+export default TestAPI;
